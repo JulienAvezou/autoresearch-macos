@@ -16,6 +16,10 @@ The repo is deliberately kept small and only really has a three files that matte
 
 By design, training runs for a **fixed 5-minute time budget** (wall clock, excluding startup/compilation), regardless of the details of your compute. The metric is **val_bpb** (validation bits per byte) — lower is better, and vocab-size-independent so architectural changes are fairly compared.
 
+### Default config provenance
+
+This fork currently ships `train.py` defaults aligned to the best reflective CPU A/B run (`B04`) from `results.tsv`. In other words, defaults are set to the best-known config from that experiment, not the original baseline.
+
 ## Quick start
 
 **Requirements:** Apple Silicon Mac (M1/M2/M3/M4 with Metal/MPS support) or a single NVIDIA GPU, Python 3.10+, [uv](https://docs.astral.sh/uv/).

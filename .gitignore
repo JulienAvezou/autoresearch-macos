@@ -11,10 +11,18 @@ wheels/
 worktrees/
 results/
 queue/
+.tmp/
 
 # Agent prompt files (generated per-session by launchers)
 CLAUDE.md
 AGENTS.md
 
-# Experimental code/artifacts
+# Experiment/runtime artifacts
 dev/
+logs/
+plots/
+*.log
+train.py.kept
+
+# Personal helper scripts
+run_ab_sequence.sh

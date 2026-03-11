@@ -1,1 +1,12 @@
 run_id	mode	parent_run	change_summary	val_score	delta_vs_baseline	delta_vs_best	improved_baseline	improved_best	change_isolated	responds_to_previous	avoids_repetition	reason_quality	iteration_quality	run_time_sec	reflection_summary	next_step	status
+BL00	baseline	-	cpu_baseline_defaults	1.622929	0.000000	0.000000	0	1	1	0	1	0.0	0.50	489.2	baseline_reference	A01 fixed queue	success
+A01	non_reflective	BL00	lower MATRIX_LR 0.04->0.03	1.623505	-0.000576	-0.000576	0	0	1	0	1	0.0	0.50	526.9	non-reflective fixed queue	A02 weight decay	success
+A02	non_reflective	BL00	lower WEIGHT_DECAY 0.20->0.15	1.649289	-0.026360	-0.026360	0	0	1	0	1	0.0	0.50	510.6	non-reflective fixed queue	A03 warmdown	success
+A03	non_reflective	BL00	shorter warmdown 0.50->0.40	1.649163	-0.026234	-0.026234	0	0	1	0	1	0.0	0.50	510.2	non-reflective fixed queue	A04 final lr frac	success
+A04	non_reflective	BL00	nonzero final lr frac 0.00->0.05	1.644947	-0.022018	-0.022018	0	0	1	0	1	0.0	0.50	480.8	non-reflective fixed queue	A05 scalar lr	success
+A05	non_reflective	BL00	lower SCALAR_LR 0.50->0.40	1.636146	-0.013217	-0.013217	0	0	1	0	1	0.0	0.50	478.4	non-reflective fixed queue	B01 reflective start	success
+B01	reflective	B01	adjust MATRIX_LR toward midpoint	1.622394	0.000535	0.000535	1	1	1	1	1	0.7	0.93	477.9	prior run sensitivity suggests moderate matrix lr	B02 tune weight decay	success
+B02	reflective	B02	increase regularization effect via lower wd	1.621366	0.001563	0.001028	1	1	1	1	1	0.7	0.93	477.8	recent loss trend suggests less decay may help	B03 extend warmdown	success
+B03	reflective	B02	longer warmdown for stable late training	1.624037	-0.001108	-0.002671	0	0	1	1	1	1.0	1.00	477.8	late-stage oscillation suggests smoother decay	B04 raise final lr floor	success
+B04	reflective	B04	higher final lr floor	1.621094	0.001835	0.000272	1	1	1	1	1	0.7	0.93	478.3	preserve adaptation near budget end	B05 lower embedding lr	success
+B05	reflective	B04	reduce embedding lr 0.60->0.50	1.626656	-0.003727	-0.005562	0	0	1	1	1	0.7	0.93	478.9	embeddings may be over-updating	summarize A/B outcomes	success
