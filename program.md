@@ -45,6 +45,7 @@ If still too slow, only this one fallback is allowed:
   - Before each change, write:
 
 ### Reflection
+
 - Previous change:
 - Outcome:
 - Likely reason:
@@ -54,17 +55,26 @@ If still too slow, only this one fallback is allowed:
   Then make one isolated change.
 
 Plan:
+
 - Shared baseline first.
-- Then 3 runs in A and 3 runs in B.
+- Then 5 runs in A and 5 runs in B.
 - Keep candidate list fixed and use one change per run.
 
 Candidate list:
+
 1. optimizer settings / learning rate
 2. LR schedule
 3. weight decay / reg
 4. tiny normalization tweak
 5. small attention simplification
 6. small architectural adjustment
+
+Run IDs (fixed format):
+
+- Baseline: `BL00`
+- Mode A: `A01`, `A02`, `A03`, `A04`, `A05`
+- Mode B: `B01`, `B02`, `B03`, `B04`, `B05`
+- `parent_run` should point to the most recent kept run ID.
 
 ## 5) Run loop (minimal)
 
@@ -80,6 +90,7 @@ Candidate list:
 ## 6) Metrics for A vs B (lightweight)
 
 Track per mode:
+
 - best `val_bpb`
 - runs to beat baseline
 - improvement ratio (`improved_runs / total_runs`)
@@ -87,7 +98,31 @@ Track per mode:
 - average run time (`run_time_sec`)
 
 And maintain:
-- `iteration_quality` = 0.25*(change_isolated + responds_to_previous + avoids_repetition + reason_quality)
+
+- `iteration_quality` = 0.25\*(change_isolated + responds_to_previous + avoids_repetition + reason_quality)
+
+Scoring rubrics (predefined):
+
+- `change_isolated`:
+  - `1` = exactly one major variable changed.
+  - `0` = two or more unrelated major variables changed.
+- `responds_to_previous`:
+  - `1` = change explicitly reacts to prior run outcome.
+  - `0` = no explicit response link.
+  - For Mode A, default to `0` (non-reflective queue execution).
+- `avoids_repetition`:
+  - `1` = does not repeat a failed idea unless there is a stated new rationale.
+  - `0` = repeats failed idea without clear new rationale.
+- `reason_quality`:
+  - `1.0` = clear causal engineering rationale tied to observed metrics.
+  - `0.7` = plausible rationale but partially vague.
+  - `0.4` = weak rationale, mostly speculative.
+  - `0.0` = no meaningful rationale.
+- `status`:
+  - `success` = run completed and metrics parsed.
+  - `fail` = run completed but result invalid/unusable for comparison.
+  - `crash` = process error with no valid metric output.
+  - `timeout` = exceeded max allowed runtime and was stopped.
 
 ## 7) Autonomy
 
