@@ -3,6 +3,8 @@
 This repo runs autonomous GPT experiments by editing only `train.py`.
 Use this as the source-of-truth for experiment control.
 
+Note: Current `train.py` defaults in this repo reflect the best reflective CPU run (`B04`) recorded in `results.tsv`.
+
 ## 1) Scope and constraints
 
 - Read first: `README.md`, `prepare.py`, `train.py`.
