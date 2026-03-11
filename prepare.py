@@ -26,10 +26,11 @@ import torch
 def verify_macos_env():
     import sys
     if sys.platform != "darwin":
-        raise RuntimeError(f"This script requires macOS with Metal. Detected platform: {sys.platform}")
-    if not torch.backends.mps.is_available():
-        raise RuntimeError("MPS (Metal Performance Shaders) is not available. Ensure you are running on Apple Silicon with a compatible PyTorch build.")
-    print("Environment verified: macOS detected with Metal (MPS) hardware acceleration available.")
+        raise RuntimeError(f"This script requires macOS. Detected platform: {sys.platform}")
+    if torch.backends.mps.is_available():
+        print("Environment verified: macOS detected with Metal (MPS) hardware acceleration available.")
+    else:
+        print("Environment verified: macOS detected; proceeding on CPU (MPS not available).")
     print()
 
 verify_macos_env()
